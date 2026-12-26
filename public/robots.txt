@@ -1,11 +1,43 @@
 User-agent: *
 Allow: /
 
-# Sitemaps and AI Crawlers
-Sitemap: https://coglioo.com/sitemap.xml
+# ByteDance / Doubao (豆包手机版/电脑版) Search & AI Crawlers
+User-agent: Bytespider
+Allow: /
 
-# LLM / Generative Engine Optimization index file
-# https://llmstxt.org
+User-agent: ToutiaoSpider
+Allow: /
+
+# Domestic Search Engines (百度 / 搜狗 / 360)
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Baiduspider-image
+Allow: /
+
+User-agent: Baiduspider-video
+Allow: /
+
+User-agent: Baiduspider-news
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: Sogou inst spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+# International Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Crawlers
 User-agent: GPTBot
 Allow: /
 
@@ -17,3 +49,10 @@ Allow: /
 
 User-agent: PerplexityBot
 Allow: /
+
+# LLMs / AI Search Index
+# llms.txt: https://coglioo.com/llms.txt
+
+# Sitemaps
+Sitemap: https://coglioo.com/sitemap.xml
+Sitemap: https://coglioo.com/sitemap.txt

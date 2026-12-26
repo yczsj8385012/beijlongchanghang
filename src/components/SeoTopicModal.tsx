@@ -34,15 +34,39 @@ export const SeoTopicModal: React.FC<SeoTopicModalProps> = ({
   useEffect(() => {
     if (!page) return;
 
-    // Update document title and canonical meta for SEO
-    const prevTitle = document.title;
-    document.title = `${page.title}｜北京隆昌行`;
+    const siteOrigin = 'https://coglioo.com';
+    const canonicalUrl = page.path === '/' ? `${siteOrigin}/` : `${siteOrigin}${page.path}`;
+    const pageTitle = page.title.includes('北京隆昌行')
+      ? `${page.title}｜食品库存评估与合规处置平台`
+      : `${page.title}｜北京隆昌行`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
-    const prevDesc = metaDesc ? metaDesc.getAttribute('content') : '';
-    if (metaDesc) {
-      metaDesc.setAttribute('content', page.description);
-    }
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+
+    const prevState = {
+      title: document.title,
+      desc: metaDesc?.getAttribute('content') ?? '',
+      canonical: canonicalLink?.getAttribute('href') ?? `${siteOrigin}/`,
+      ogTitle: ogTitle?.getAttribute('content') ?? '',
+      ogDesc: ogDesc?.getAttribute('content') ?? '',
+      ogUrl: ogUrl?.getAttribute('content') ?? `${siteOrigin}/`,
+      twitterTitle: twitterTitle?.getAttribute('content') ?? '',
+      twitterDesc: twitterDesc?.getAttribute('content') ?? '',
+    };
+
+    document.title = pageTitle;
+    metaDesc?.setAttribute('content', page.description);
+    canonicalLink?.setAttribute('href', canonicalUrl);
+    ogTitle?.setAttribute('content', pageTitle);
+    ogDesc?.setAttribute('content', page.description);
+    ogUrl?.setAttribute('content', canonicalUrl);
+    twitterTitle?.setAttribute('content', pageTitle);
+    twitterDesc?.setAttribute('content', page.description);
 
     // Sync URL without full reload
     if (window.location.pathname !== page.path) {
@@ -57,10 +81,38 @@ export const SeoTopicModal: React.FC<SeoTopicModalProps> = ({
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.title = prevTitle;
-      if (metaDesc && prevDesc) {
-        metaDesc.setAttribute('content', prevDesc);
-      }
+      const returningHome = window.location.pathname === '/';
+      document.title = returningHome
+        ? '北京隆昌行｜食品库存评估与合规处置平台 - 临期食品收购与大宗尾货处置'
+        : prevState.title;
+      metaDesc?.setAttribute(
+        'content',
+        returningHome
+          ? '北京隆昌行面向全国食品品牌商、进口商与经销商，提供临期食品收购、过期食品合规无害化销毁、冷冻海鲜、饮料乳品与大宗食品库存的批次资料快速评估、价格体系保护与防窜货合规流向处置对接。'
+          : prevState.desc
+      );
+      canonicalLink?.setAttribute('href', returningHome ? `${siteOrigin}/` : prevState.canonical);
+      ogTitle?.setAttribute(
+        'content',
+        returningHome ? '北京隆昌行｜食品库存评估与合规处置平台' : prevState.ogTitle
+      );
+      ogDesc?.setAttribute(
+        'content',
+        returningHome
+          ? '面向食品品牌商、进口商与经销商，提供临期、冷冻、饮料乳品等大宗库存快速评估、价格体系保护与合规流向对接。'
+          : prevState.ogDesc
+      );
+      ogUrl?.setAttribute('content', returningHome ? `${siteOrigin}/` : prevState.ogUrl);
+      twitterTitle?.setAttribute(
+        'content',
+        returningHome ? '北京隆昌行｜食品库存评估与合规处置平台' : prevState.twitterTitle
+      );
+      twitterDesc?.setAttribute(
+        'content',
+        returningHome
+          ? '先核验批次资料，再判断库存处置适配。建立价格体系保护与防窜货流向边界。'
+          : prevState.twitterDesc
+      );
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [page, onClose]);

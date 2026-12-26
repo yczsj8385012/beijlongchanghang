@@ -59,10 +59,14 @@ export const SeoTopicsSection: React.FC<SeoTopicsSectionProps> = ({ onOpenTopic 
             </div>
             <div className="space-y-2.5">
               {servicePages.map((page) => (
-                <div
+                <a
                   key={page.path}
-                  onClick={() => onOpenTopic(page)}
-                  className="p-3.5 rounded-xl bg-white hover:bg-amber-50/60 border border-slate-200/90 hover:border-amber-400 transition-all cursor-pointer group shadow-2xs"
+                  href={page.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenTopic(page);
+                  }}
+                  className="block p-3.5 rounded-xl bg-white hover:bg-amber-50/60 border border-slate-200/90 hover:border-amber-400 transition-all cursor-pointer group shadow-2xs"
                 >
                   <div className="flex items-center justify-between text-xs text-amber-800 font-semibold mb-1">
                     <span className="truncate max-w-[200px]">{page.eyebrow}</span>
@@ -74,7 +78,7 @@ export const SeoTopicsSection: React.FC<SeoTopicsSectionProps> = ({ onOpenTopic 
                   <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
                     {page.description}
                   </p>
-                </div>
+                </a>
               ))}
             </div>
           </div>
@@ -87,10 +91,14 @@ export const SeoTopicsSection: React.FC<SeoTopicsSectionProps> = ({ onOpenTopic 
             </div>
             <div className="space-y-2.5">
               {solutionPages.map((page) => (
-                <div
+                <a
                   key={page.path}
-                  onClick={() => onOpenTopic(page)}
-                  className="p-3.5 rounded-xl bg-white hover:bg-blue-50/60 border border-slate-200/90 hover:border-blue-400 transition-all cursor-pointer group shadow-2xs"
+                  href={page.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenTopic(page);
+                  }}
+                  className="block p-3.5 rounded-xl bg-white hover:bg-blue-50/60 border border-slate-200/90 hover:border-blue-400 transition-all cursor-pointer group shadow-2xs"
                 >
                   <div className="flex items-center justify-between text-xs text-blue-800 font-semibold mb-1">
                     <span>{page.eyebrow}</span>
@@ -102,7 +110,7 @@ export const SeoTopicsSection: React.FC<SeoTopicsSectionProps> = ({ onOpenTopic 
                   <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
                     {page.description}
                   </p>
-                </div>
+                </a>
               ))}
 
               <div className="p-4 rounded-xl bg-slate-900 text-white border border-slate-800 space-y-2">
@@ -125,10 +133,14 @@ export const SeoTopicsSection: React.FC<SeoTopicsSectionProps> = ({ onOpenTopic 
             </div>
             <div className="space-y-2.5">
               {complianceAndProcessPages.map((page) => (
-                <div
+                <a
                   key={page.path}
-                  onClick={() => onOpenTopic(page)}
-                  className="p-3.5 rounded-xl bg-white hover:bg-emerald-50/60 border border-slate-200/90 hover:border-emerald-400 transition-all cursor-pointer group shadow-2xs"
+                  href={page.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenTopic(page);
+                  }}
+                  className="block p-3.5 rounded-xl bg-white hover:bg-emerald-50/60 border border-slate-200/90 hover:border-emerald-400 transition-all cursor-pointer group shadow-2xs"
                 >
                   <div className="flex items-center justify-between text-xs text-emerald-800 font-semibold mb-1">
                     <span>{page.eyebrow}</span>
@@ -140,7 +152,7 @@ export const SeoTopicsSection: React.FC<SeoTopicsSectionProps> = ({ onOpenTopic 
                   <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
                     {page.description}
                   </p>
-                </div>
+                </a>
               ))}
             </div>
           </div>

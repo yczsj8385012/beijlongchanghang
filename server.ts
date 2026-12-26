@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
@@ -23,6 +24,10 @@ async function startServer() {
 
   app.get("/llms.txt", (_req, res) => {
     res.type("text/plain; charset=utf-8").sendFile(path.join(process.cwd(), "public", "llms.txt"));
+  });
+
+  app.get("/sitemap.txt", (_req, res) => {
+    res.type("text/plain; charset=utf-8").sendFile(path.join(process.cwd(), "public", "sitemap.txt"));
   });
 
   // Health check
@@ -106,9 +111,20 @@ ${textPrompt.slice(0, 2000)}
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
-    app.get("*", (_req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+    app.use(express.static(distPath, { redirect: false }));
+    app.get("*", (req, res) => {
+      const cleanPath = req.path.replace(/^\/+|\/+$/g, "");
+      if (cleanPath && !cleanPath.includes("..")) {
+        const flatHtml = path.join(distPath, `${cleanPath}.html`);
+        if (fs.existsSync(flatHtml)) {
+          return res.sendFile(flatHtml);
+        }
+        const dirIndexHtml = path.join(distPath, cleanPath, "index.html");
+        if (fs.existsSync(dirIndexHtml)) {
+          return res.sendFile(dirIndexHtml);
+        }
+      }
+      return res.sendFile(path.join(distPath, "index.html"));
     });
   }
 
